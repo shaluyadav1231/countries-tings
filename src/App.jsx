@@ -1,3 +1,4 @@
+import { AppLayout } from './components/Layout/AppLayout';
 import React from 'react'
 import "./App.css";
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
@@ -5,9 +6,15 @@ import Home from './assets/pages/Home';
 import About from './assets/pages/About';
 import Country from './assets/pages/Country';
 import Contact from './assets/pages/Contact';
+import ErrorPage from './assets/pages/ErrorPage';
 
 const router = createBrowserRouter([
   {
+    path: "/",
+    element: <AppLayout />,
+    errorElement:<ErrorPage />,
+    childeren:[
+        {
     path: "/",
     element: <Home />
   },
@@ -23,6 +30,9 @@ const router = createBrowserRouter([
     path: "/contact",
     element: <Contact />
   },
+    ]
+  }
+  
 ])
 const App = () => {
   return <RouterProvider router={router}></RouterProvider>
